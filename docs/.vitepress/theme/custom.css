@@ -1,0 +1,320 @@
+/**
+ * nopCommerce Documentation - Custom Theme Styles
+ * Brand Colors: Primary #3a8bbb, Secondary #28a745
+ */
+
+/* ============================================
+   CSS Custom Properties (Theme Variables)
+   ============================================ */
+:root {
+  /* Brand Colors */
+  --nop-primary: #3a8bbb;
+  --nop-primary-dark: #2d7aa8;
+  --nop-primary-light: #5ba3cc;
+  --nop-secondary: #28a745;
+  --nop-secondary-dark: #1e7e34;
+  
+  /* VitePress Theme Overrides */
+  --vp-c-brand-1: var(--nop-primary);
+  --vp-c-brand-2: var(--nop-primary-dark);
+  --vp-c-brand-3: var(--nop-primary-light);
+  --vp-c-brand-soft: rgba(58, 139, 187, 0.14);
+  
+  /* Button Colors */
+  --vp-button-brand-bg: var(--nop-primary);
+  --vp-button-brand-hover-bg: var(--nop-primary-dark);
+  --vp-button-brand-active-bg: var(--nop-primary-dark);
+  
+  /* Home Hero Gradient */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(
+    135deg,
+    var(--nop-primary) 0%,
+    var(--nop-primary-light) 50%,
+    var(--nop-secondary) 100%
+  );
+  
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    var(--nop-primary-light) 30%,
+    var(--nop-secondary) 70%
+  );
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+/* Dark Mode Adjustments */
+.dark {
+  --vp-c-brand-1: var(--nop-primary-light);
+  --vp-c-brand-2: var(--nop-primary);
+  --vp-c-brand-3: var(--nop-primary-dark);
+  --vp-c-brand-soft: rgba(58, 139, 187, 0.24);
+}
+
+/* ============================================
+   Typography Enhancements
+   ============================================ */
+:root {
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Andale Mono', monospace;
+}
+
+/* ============================================
+   Layout Improvements
+   ============================================ */
+
+/* Content width adjustments */
+.VPDoc .content-container {
+  max-width: 900px;
+}
+
+/* Sidebar styling */
+.VPSidebar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-c-divider) transparent;
+}
+
+.VPSidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.VPSidebar::-webkit-scrollbar-thumb {
+  background-color: var(--vp-c-divider);
+  border-radius: 3px;
+}
+
+/* ============================================
+   Navigation Enhancements
+   ============================================ */
+
+/* Active nav link styling */
+.VPNavBarMenuLink.active,
+.VPNavBarMenuGroup.active > .VPNavBarMenuLink {
+  color: var(--nop-primary) !important;
+}
+
+/* Dropdown menu hover effect */
+.VPMenu .menu-item:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* ============================================
+   Code Block Styling
+   ============================================ */
+
+/* Code block container */
+div[class*='language-'] {
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+/* Code block header (language label) */
+div[class*='language-']::before {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Line numbers styling */
+.line-numbers-wrapper {
+  border-right: 1px solid var(--vp-c-divider);
+  padding-right: 12px;
+}
+
+/* Copy button enhancement */
+.copy {
+  border-radius: 6px !important;
+  transition: all 0.2s ease;
+}
+
+.copy:hover {
+  background-color: var(--vp-c-brand-soft) !important;
+}
+
+/* ============================================
+   Custom Containers (Callouts)
+   ============================================ */
+
+/* Info container */
+.custom-block.info {
+  border-color: var(--nop-primary);
+  background-color: rgba(58, 139, 187, 0.08);
+}
+
+.custom-block.info .custom-block-title {
+  color: var(--nop-primary);
+}
+
+/* Tip container */
+.custom-block.tip {
+  border-color: var(--nop-secondary);
+  background-color: rgba(40, 167, 69, 0.08);
+}
+
+.custom-block.tip .custom-block-title {
+  color: var(--nop-secondary);
+}
+
+/* ============================================
+   Home Page Styling
+   ============================================ */
+
+/* Hero section */
+.VPHero .name {
+  font-weight: 700;
+}
+
+.VPHero .text {
+  color: var(--vp-c-text-2);
+}
+
+.VPHero .tagline {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Feature cards */
+.VPFeature {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.VPFeature:hover {
+  border-color: var(--nop-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(58, 139, 187, 0.12);
+}
+
+.VPFeature .icon {
+  font-size: 28px;
+}
+
+.VPFeature .title {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+/* ============================================
+   Search Enhancements
+   ============================================ */
+
+/* Search modal */
+.DocSearch-Modal {
+  border-radius: 12px;
+}
+
+/* Local search styling */
+.VPLocalSearchBox .search-input {
+  border-radius: 8px;
+}
+
+/* ============================================
+   Table Styling
+   ============================================ */
+
+.vp-doc table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vp-doc th {
+  background-color: var(--vp-c-brand-soft);
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+}
+
+.vp-doc td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc tr:hover {
+  background-color: var(--vp-c-bg-soft);
+}
+
+/* ============================================
+   Badge Styling
+   ============================================ */
+
+.VPBadge {
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.VPBadge.info {
+  background-color: var(--nop-primary);
+  color: white;
+}
+
+.VPBadge.tip {
+  background-color: var(--nop-secondary);
+  color: white;
+}
+
+/* ============================================
+   Footer Enhancements
+   ============================================ */
+
+.VPFooter {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+
+@media (max-width: 768px) {
+  .VPHero .tagline {
+    font-size: 1rem;
+  }
+  
+  .VPFeature {
+    margin: 8px 0;
+  }
+  
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+/* Smooth transitions */
+.VPNavBarMenuLink,
+.VPSidebarItem,
+.VPButton,
+.VPLink {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--nop-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+  .VPNav,
+  .VPSidebar,
+  .VPLocalNav,
+  .VPDocFooter,
+  .VPFooter,
+  .edit-link {
+    display: none !important;
+  }
+  
+  .VPDoc .content-container {
+    max-width: 100%;
+  }
+}
