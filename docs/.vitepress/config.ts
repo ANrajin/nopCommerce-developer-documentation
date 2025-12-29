@@ -6,7 +6,7 @@ export default defineConfig({
   description: "Official documentation for nopCommerce plugin development and deployment",
   
   // Base URL for GitHub Pages (change if your repo name is different)
-  base: '/nopCommerce-documentation/',
+  base: '/nopCommerce-developer-documentation/',
   
   // Clean URLs without .html extension
   cleanUrls: true,
