@@ -2,6 +2,8 @@
 
 Modern documentation website for nopCommerce plugin development and deployment, built with VitePress.
 
+> 📖 **Official Documentation**: For the complete nopCommerce developer documentation, visit [docs.nopcommerce.com](https://docs.nopcommerce.com/)
+
 ## 🚀 Quick Start
 
 ```bash
