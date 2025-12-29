@@ -32,13 +32,13 @@ Step-by-step guides for deploying nopCommerce on various platforms including IIS
 
 ## Version Information
 
-This documentation covers **nopCommerce 4.70**. For earlier versions, use the version selector in the navigation bar.
+This documentation covers **nopCommerce 4.90**. For earlier versions, use the version selector in the navigation bar.
 
 | Version | Status | .NET Version |
 |---------|--------|--------------|
-| 4.70 | Latest | .NET 8 |
-| 4.60 | Maintained | .NET 7 |
-| 4.50 | Legacy | .NET 6 |
+| 4.90 | Latest | .NET 9 |
+| 4.70 | Maintained | .NET 8 |
+| 4.60 | Legacy | .NET 7 |
 
 ## Community & Support
 

@@ -8,7 +8,7 @@ Before developing plugins or deploying nopCommerce, ensure your environment meet
 
 | Software | Minimum Version | Recommended |
 |----------|-----------------|-------------|
-| .NET SDK | 8.0 | Latest 8.0.x |
+| .NET SDK | 9.0 | Latest 9.0.x |
 | Visual Studio | 2022 | Latest with ASP.NET workload |
 | VS Code | Latest | With C# Dev Kit extension |
 | SQL Server | 2016 | 2019 or 2022 |

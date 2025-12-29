@@ -61,6 +61,20 @@ public class MyRecordBuilder : NopEntityBuilder<MyRecord>
 
 ### Step 3: Create Schema Migration
 
+nopCommerce uses FluentMigrator for database migrations. There are **three types of migrations** you can use:
+
+#### Migration Types
+
+| Type | Use Case | Rollback |
+|------|----------|----------|
+| `AutoReversingMigration` | Simple schema changes (create table, add column, add index) | Automatic |
+| `ForwardOnlyMigration` | Data transformations, complex operations that can't be reversed | None |
+| `Migration` | Full control with explicit `Up()` and `Down()` methods | Manual |
+
+#### AutoReversingMigration (Recommended for Schema)
+
+Use for simple, reversible schema changes. FluentMigrator automatically generates the `Down()` method.
+
 ```csharp
 // Data/SchemaMigration.cs
 using FluentMigrator;
@@ -70,12 +84,72 @@ using Nop.Plugin.Widgets.MyPlugin.Domain;
 
 namespace Nop.Plugin.Widgets.MyPlugin.Data;
 
-[NopMigration("2024/01/01 12:00:00", "Widgets.MyPlugin base schema", MigrationProcessType.Installation)]
+[NopMigration("2025/01/01 12:00:00", "Widgets.MyPlugin base schema", MigrationProcessType.Installation)]
 public class SchemaMigration : AutoReversingMigration
 {
     public override void Up()
     {
         Create.TableFor<MyRecord>();
+    }
+}
+```
+
+::: tip When to Use AutoReversingMigration
+- Creating new tables
+- Adding columns
+- Creating indexes
+- Adding foreign keys
+:::
+
+#### ForwardOnlyMigration (Data Transformations)
+
+Use when the operation cannot be reversed (e.g., data migrations, splitting columns).
+
+```csharp
+[NopMigration("2025/02/01 12:00:00", "Migrate legacy data", MigrationProcessType.Update)]
+public class DataMigration : ForwardOnlyMigration
+{
+    public override void Up()
+    {
+        // Example: Copy data from old column to new column
+        Execute.Sql(@"
+            UPDATE MyRecord 
+            SET NewColumn = OldColumn 
+            WHERE NewColumn IS NULL
+        ");
+    }
+}
+```
+
+::: warning ForwardOnlyMigration
+These migrations cannot be rolled back. Use carefully and ensure you have backups before running in production.
+:::
+
+#### Migration (Full Control)
+
+Use when you need explicit control over both `Up()` and `Down()` operations.
+
+```csharp
+[NopMigration("2025/03/01 12:00:00", "Add computed column", MigrationProcessType.Update)]
+public class ComputedColumnMigration : Migration
+{
+    public override void Up()
+    {
+        // Add a column with complex logic
+        Alter.Table("MyRecord")
+            .AddColumn("FullName").AsString(500).Nullable();
+            
+        // Populate the new column
+        Execute.Sql(@"
+            UPDATE MyRecord 
+            SET FullName = FirstName + ' ' + LastName
+        ");
+    }
+
+    public override void Down()
+    {
+        // Explicitly define how to reverse
+        Delete.Column("FullName").FromTable("MyRecord");
     }
 }
 ```
@@ -218,7 +292,7 @@ public async Task UpdateAsync(MyRecord record)
 ### Adding a Column
 
 ```csharp
-[NopMigration("2024/02/01 12:00:00", "Add Priority column", MigrationProcessType.Update)]
+[NopMigration("2025/02/01 12:00:00", "Add Priority column", MigrationProcessType.Update)]
 public class AddPriorityColumn : AutoReversingMigration
 {
     public override void Up()
@@ -232,7 +306,7 @@ public class AddPriorityColumn : AutoReversingMigration
 ### Adding an Index
 
 ```csharp
-[NopMigration("2024/02/15 12:00:00", "Add index on Name", MigrationProcessType.Update)]
+[NopMigration("2025/02/15 12:00:00", "Add index on Name", MigrationProcessType.Update)]
 public class AddNameIndex : AutoReversingMigration
 {
     public override void Up()
@@ -240,6 +314,19 @@ public class AddNameIndex : AutoReversingMigration
         Create.Index("IX_MyRecord_Name")
             .OnTable(nameof(MyRecord))
             .OnColumn("Name");
+    }
+}
+```
+
+### Renaming a Column (ForwardOnly)
+
+```csharp
+[NopMigration("2025/03/01 12:00:00", "Rename Title to Name", MigrationProcessType.Update)]
+public class RenameColumn : ForwardOnlyMigration
+{
+    public override void Up()
+    {
+        Rename.Column("Title").OnTable(nameof(MyRecord)).To("Name");
     }
 }
 ```

@@ -4,16 +4,16 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   title: "nopCommerce Docs",
   description: "Official documentation for nopCommerce plugin development and deployment",
-  
+
   // Base URL for GitHub Pages (change if your repo name is different)
   base: '/nopCommerce-developer-documentation/',
-  
+
   // Clean URLs without .html extension
   cleanUrls: true,
-  
+
   // Last updated timestamp
   lastUpdated: true,
-  
+
   // Head tags
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/nopCommerce-documentation/logo.svg' }],
@@ -34,26 +34,37 @@ export default defineConfig({
   // Theme configuration
   themeConfig: {
     logo: '/logo.svg',
-    
+
     // Navigation bar
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Getting Started', link: '/getting-started/' },
-      { 
-        text: 'Plugin Development', 
+      {
+        text: 'Plugin',
         link: '/plugin-development/',
         activeMatch: '/plugin-development/'
       },
-      { 
-        text: 'Deployment', 
+      {
+        text: 'Theme',
+        link: '/theme-development/',
+        activeMatch: '/theme-development/'
+      },
+      {
+        text: 'Unit Test',
+        link: '/unit-test/',
+        activeMatch: '/unit-test/'
+      },
+      {
+        text: 'Deployment',
         link: '/deployment/',
         activeMatch: '/deployment/'
       },
       { text: 'Blog', link: '/blog/' },
       {
-        text: 'v4.70',
+        text: 'v4.90',
         items: [
-          { text: 'v4.70 (Latest)', link: '/' },
+          { text: 'v4.90 (Latest)', link: '/' },
+          { text: 'v4.70', link: '/versions/v4.70/' },
           { text: 'v4.60', link: '/versions/v4.60/' },
         ]
       }
@@ -160,7 +171,7 @@ export default defineConfig({
     // Footer
     footer: {
       message: 'Released under the nopCommerce Public License.',
-      copyright: 'Copyright © 2024 nopCommerce'
+      copyright: 'Copyright © 2025 nopCommerce'
     },
 
     // Outline

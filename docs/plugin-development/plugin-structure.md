@@ -4,52 +4,68 @@ This guide explains the standard file and folder organization for nopCommerce pl
 
 ## Standard Directory Layout
 
+Based on the official NopStation plugin template, here is the recommended folder structure:
+
 ```
-Nop.Plugin.{Type}.{Name}/
+NopStation.Plugin.Misc.PluginTemplate/
 │
-├── 📄 Nop.Plugin.{Type}.{Name}.csproj   # Project file
+├── 📄 NopStation.Plugin.Misc.PluginTemplate.csproj  # Project file (.NET 9)
 ├── 📄 plugin.json                        # Plugin manifest (required)
-├── 📄 logo.png                           # Plugin icon (80x80 recommended)
+├── 📄 Plugin.cs                          # Main plugin class
+├── 📄 PluginDefaults.cs                  # Constants and file paths
+├── 📄 PluginPermissions.cs               # Custom permissions
 │
-├── 📄 {PluginName}Plugin.cs             # Main plugin class
-├── 📄 {PluginName}Defaults.cs           # Constants and defaults
-├── 📄 {PluginName}Settings.cs           # Plugin settings class
+├── 📁 Areas/                             # MVC Areas (recommended)
+│   └── 📁 Admin/                         # Admin area
+│       ├── 📁 Controllers/               # Admin controllers
+│       ├── 📁 Factories/                 # Model factories
+│       ├── 📁 Infrastructure/            # Admin-specific DI
+│       ├── 📁 Models/                    # Admin view models
+│       │   └── ConfigurationModel.cs
+│       ├── 📁 Validators/                # FluentValidation
+│       └── 📁 Views/                     # Admin Razor views
+│           ├── _ViewImports.cshtml
+│           └── _ViewStart.cshtml
 │
-├── 📁 Components/                        # View components
-│   └── MyWidgetViewComponent.cs
+├── 📁 Controllers/                       # Public controllers
 │
-├── 📁 Controllers/                       # MVC controllers
-│   ├── {PluginName}Controller.cs        # Admin controller
-│   └── {PluginName}PublicController.cs  # Public controller
+├── 📁 Data/                              # Data access layer
+│   ├── 📁 Builders/                      # Entity mapping builders
+│   ├── 📁 Migrations/                    # Update migrations
+│   ├── BaseNameCompatibility.cs         # Table name compatibility
+│   └── SchemaMigration.cs               # Initial schema migration
 │
-├── 📁 Models/                            # View models
-│   ├── ConfigurationModel.cs
-│   └── PublicInfoModel.cs
+├── 📁 Domains/                           # Domain entities
+│   └── 📁 Enums/                         # Enumerations
+│
+├── 📁 Events/                            # Custom events
+│
+├── 📁 Extensions/                        # Extension methods
+│
+├── 📁 Factories/                         # Public model factories
+│
+├── 📁 Helpers/                           # Utility classes
+│
+├── 📁 Infrastructure/                    # DI and startup
+│   ├── 📁 Mapper/                        # AutoMapper profiles
+│   ├── NopStartup.cs                    # Service registration
+│   └── ViewLocationExpander.cs          # Custom view paths
+│
+├── 📁 Localization/                      # Language resources
+│   └── pluginResources.en-us.xml        # English translations
+│
+├── 📁 Models/                            # Public view models
 │
 ├── 📁 Services/                          # Business logic
-│   ├── I{ServiceName}.cs                # Service interface
-│   └── {ServiceName}.cs                 # Service implementation
-│
-├── 📁 Domain/                            # Entity classes
-│   └── MyEntity.cs
-│
-├── 📁 Data/                             # Data access
-│   ├── Mapping/
-│   │   └── MyEntityBuilder.cs           # Entity mapping
-│   └── SchemaMigration.cs               # Database schema
-│
-├── 📁 Views/                            # Razor views
-│   ├── Configure.cshtml                 # Admin config page
-│   └── PublicInfo.cshtml                # Public view
-│
-├── 📁 Infrastructure/                    # Startup and DI
-│   ├── PluginStartup.cs                 # Service registration
-│   ├── RouteProvider.cs                 # Custom routes
+│   ├── 📁 Cache/                         # Cache key definitions
 │   └── EventConsumer.cs                 # Event handlers
 │
-└── 📁 Validators/                        # Model validation
-    └── ConfigurationModelValidator.cs
+└── 📁 Settings/                          # Plugin settings classes
 ```
+
+::: tip Areas Pattern
+The `Areas/Admin` pattern is recommended for separating admin and public concerns. It provides better organization and follows ASP.NET Core MVC conventions.
+:::
 
 ## Essential Files
 
@@ -59,16 +75,15 @@ The plugin manifest is **required**. It defines metadata nopCommerce uses to dis
 
 ```json
 {
-  "Group": "Widgets",
-  "FriendlyName": "My Awesome Plugin",
-  "SystemName": "Widgets.MyAwesome",
-  "Version": "1.0.0",
-  "SupportedVersions": ["4.70"],
-  "Author": "Your Company",
+  "Group": "Misc",
+  "FriendlyName": "My Plugin Name",
+  "SystemName": "NopStation.Plugin.Misc.PluginTemplate",
+  "Version": "4.90.0",
+  "SupportedVersions": ["4.90"],
+  "Author": "nopStation team",
   "DisplayOrder": 1,
-  "FileName": "Nop.Plugin.Widgets.MyAwesome.dll",
-  "Description": "Adds awesome widget functionality",
-  "DependsOn": ["Widgets.AnotherPlugin"]
+  "FileName": "NopStation.Plugin.Misc.PluginTemplate.dll",
+  "Description": "Add your plugin description"
 }
 ```
 

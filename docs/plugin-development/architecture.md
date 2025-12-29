@@ -53,6 +53,57 @@ Web-specific functionality:
 - **Tag helpers**
 - **MVC infrastructure**
 
+## Virtual Service Methods (New in 4.90)
+
+nopCommerce 4.90 introduces **virtual service methods** for cleaner extensibility. This allows you to override specific service behaviors without replacing entire service implementations.
+
+::: tip Why Virtual Methods?
+Virtual methods reduce boilerplate code and make customizations:
+- **Less error-prone** - Override only what you need
+- **More maintainable** - Smaller, focused changes
+- **Upgrade-friendly** - Core updates won't break your overrides
+:::
+
+### Overriding a Service Method
+
+```csharp
+// Override specific behavior in a core service
+public class CustomProductService : ProductService
+{
+    public CustomProductService(
+        ICacheKeyService cacheKeyService,
+        IRepository<Product> productRepository,
+        // ... other dependencies
+    ) : base(cacheKeyService, productRepository /* ... */)
+    {
+    }
+
+    // Override just the method you need to customize
+    public override async Task<IList<Product>> GetProductsByIdsAsync(int[] productIds)
+    {
+        // Add custom logic before
+        var products = await base.GetProductsByIdsAsync(productIds);
+        // Add custom logic after
+        return products;
+    }
+}
+```
+
+### Registering the Override
+
+```csharp
+public class PluginStartup : INopStartup
+{
+    public void ConfigureServices(IServiceCollection services, IConfiguration configuration)
+    {
+        // Replace the default service with your custom implementation
+        services.AddScoped<IProductService, CustomProductService>();
+    }
+
+    public int Order => 3000; // Higher than core registration
+}
+```
+
 ## Plugin Discovery
 
 nopCommerce discovers plugins at application startup:
@@ -72,7 +123,7 @@ nopCommerce discovers plugins at application startup:
   "FriendlyName": "My Payment Plugin",
   "SystemName": "MyCompany.MyPaymentPlugin",
   "Version": "1.0.0",
-  "SupportedVersions": ["4.70"],
+  "SupportedVersions": ["4.90"],
   "Author": "Your Company",
   "DisplayOrder": 1,
   "FileName": "MyCompany.MyPaymentPlugin.dll",

@@ -4,7 +4,7 @@ layout: home
 hero:
   name: nopCommerce
   text: Documentation
-  tagline: Comprehensive guides for plugin development and deployment
+  tagline: Comprehensive guides for plugin development and deployment on nopCommerce 4.90 (.NET 9)
   image:
     src: /logo.svg
     alt: nopCommerce Logo
