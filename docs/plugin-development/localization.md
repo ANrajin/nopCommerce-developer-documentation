@@ -43,9 +43,15 @@ using Nop.Services.Localization;
 
 public class Plugin : BasePlugin, IMiscPlugin
 {
+    #region Fields
+
     private readonly ILanguageService _languageService;
     private readonly ILocalizationService _localizationService;
     private readonly ILogger _logger;
+
+    #endregion
+
+    #region Ctor
 
     public Plugin(
         ILanguageService languageService,
@@ -57,6 +63,28 @@ public class Plugin : BasePlugin, IMiscPlugin
         _logger = logger;
     }
 
+    #endregion
+
+    #region Methods
+
+    public override async Task InstallAsync()
+    {
+        await InstallLocalResourcesFromXmlFileAsync();
+        await base.InstallAsync();
+    }
+
+    public override async Task UpdateAsync(string currentVersion, string targetVersion)
+    {
+        if (!currentVersion.Equals(targetVersion))
+            await InstallLocalResourcesFromXmlFileAsync();
+
+        await base.UpdateAsync(currentVersion, targetVersion);
+    }
+
+    #endregion
+
+    #region Utilities
+
     private Language GetDefaultEnglishLanguage()
     {
         return _languageService.GetAllLanguages()
@@ -64,7 +92,7 @@ public class Plugin : BasePlugin, IMiscPlugin
                 .Equals("en", StringComparison.InvariantCultureIgnoreCase));
     }
 
-    public async Task InstallLocalResourcesFromXmlFileAsync()
+    private async Task InstallLocalResourcesFromXmlFileAsync()
     {
         var language = GetDefaultEnglishLanguage();
         if (language == null)
@@ -86,19 +114,7 @@ public class Plugin : BasePlugin, IMiscPlugin
         }
     }
 
-    public override async Task InstallAsync()
-    {
-        await InstallLocalResourcesFromXmlFileAsync();
-        await base.InstallAsync();
-    }
-
-    public override async Task UpdateAsync(string currentVersion, string targetVersion)
-    {
-        if (!currentVersion.Equals(targetVersion))
-            await InstallLocalResourcesFromXmlFileAsync();
-
-        await base.UpdateAsync(currentVersion, targetVersion);
-    }
+    #endregion
 }
 ```
 
@@ -154,8 +170,8 @@ var title = await _localizationService.GetResourceAsync("Plugins.Misc.PluginTemp
 ### In Views
 
 ```html
-@inject ILocalizationService localizationService
-<h1>@await localizationService.GetResourceAsync("Plugins.Misc.PluginTemplate.Title")</h1>
+@inherits Nop.Web.Framework.Mvc.Razor.NopRazorPage<TModel>
+<h1>@T("Plugins.Misc.PluginTemplate.Title")</h1>
 ```
 
 ## Best Practices

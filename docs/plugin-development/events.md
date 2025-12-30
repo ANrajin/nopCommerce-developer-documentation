@@ -16,8 +16,14 @@ using Nop.Services.Events;
 
 public class OrderEventConsumer : IConsumer<OrderPlacedEvent>
 {
+    #region Fields
+
     private readonly ILogger<OrderEventConsumer> _logger;
     private readonly IMyService _myService;
+
+    #endregion
+
+    #region Ctor
 
     public OrderEventConsumer(
         ILogger<OrderEventConsumer> logger,
@@ -26,6 +32,10 @@ public class OrderEventConsumer : IConsumer<OrderPlacedEvent>
         _logger = logger;
         _myService = myService;
     }
+
+    #endregion
+
+    #region Methods
 
     public async Task HandleEventAsync(OrderPlacedEvent eventMessage)
     {
@@ -36,6 +46,8 @@ public class OrderEventConsumer : IConsumer<OrderPlacedEvent>
 
         await _myService.ProcessNewOrderAsync(order);
     }
+
+    #endregion
 }
 ```
 
@@ -188,12 +200,22 @@ public class MyCustomEvent
 ```csharp
 public class MyService : IMyService
 {
+    #region Fields
+
     private readonly IEventPublisher _eventPublisher;
+
+    #endregion
+
+    #region Ctor
 
     public MyService(IEventPublisher eventPublisher)
     {
         _eventPublisher = eventPublisher;
     }
+
+    #endregion
+
+    #region Methods
 
     public async Task ProcessAsync(MyEntity entity)
     {
@@ -202,6 +224,8 @@ public class MyService : IMyService
         // Publish event for other consumers
         await _eventPublisher.PublishAsync(new MyCustomEvent(entity, "processed"));
     }
+
+    #endregion
 }
 ```
 

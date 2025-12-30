@@ -7,9 +7,9 @@ This guide explains the standard file and folder organization for nopCommerce pl
 Based on the official NopStation plugin template, here is the recommended folder structure:
 
 ```
-NopStation.Plugin.Misc.PluginTemplate/
+NopStation.Plugin.Misc.Plugin/
 │
-├── 📄 NopStation.Plugin.Misc.PluginTemplate.csproj  # Project file (.NET 9)
+├── 📄 NopStation.Plugin.Misc.Plugin.csproj  # Project file (.NET 9)
 ├── 📄 plugin.json                        # Plugin manifest (required)
 ├── 📄 Plugin.cs                          # Main plugin class
 ├── 📄 PluginDefaults.cs                  # Constants and file paths
@@ -19,13 +19,16 @@ NopStation.Plugin.Misc.PluginTemplate/
 │   └── 📁 Admin/                         # Admin area
 │       ├── 📁 Controllers/               # Admin controllers
 │       ├── 📁 Factories/                 # Model factories
-│       ├── 📁 Infrastructure/            # Admin-specific DI
+│       ├── 📁 Infrastructure/            # Admin-specific DI & Mapper
 │       ├── 📁 Models/                    # Admin view models
 │       │   └── ConfigurationModel.cs
 │       ├── 📁 Validators/                # FluentValidation
 │       └── 📁 Views/                     # Admin Razor views
 │           ├── _ViewImports.cshtml
 │           └── _ViewStart.cshtml
+│
+├── 📁 Components/                        # ViewComponents
+│   └── CustomViewComponent.cs           # Widget view components
 │
 ├── 📁 Controllers/                       # Public controllers
 │
@@ -60,7 +63,15 @@ NopStation.Plugin.Misc.PluginTemplate/
 │   ├── 📁 Cache/                         # Cache key definitions
 │   └── EventConsumer.cs                 # Event handlers
 │
-└── 📁 Settings/                          # Plugin settings classes
+├── 📁 Settings/                          # Plugin settings classes
+│
+└── 📁 Views/                             # Public views
+    ├── 📁 Shared/                        # Shared views
+    │   └── 📁 Components/                # ViewComponent views
+    │       └── 📁 Custom/                # Named after component
+    │           └── Default.cshtml       # Default view
+    ├── _ViewImports.cshtml
+    └── _ViewStart.cshtml
 ```
 
 ::: tip Areas Pattern
@@ -77,12 +88,12 @@ The plugin manifest is **required**. It defines metadata nopCommerce uses to dis
 {
   "Group": "Misc",
   "FriendlyName": "My Plugin Name",
-  "SystemName": "NopStation.Plugin.Misc.PluginTemplate",
+  "SystemName": "NopStation.Plugin.Misc.Plugin",
   "Version": "4.90.0",
   "SupportedVersions": ["4.90"],
   "Author": "nopStation team",
   "DisplayOrder": 1,
-  "FileName": "NopStation.Plugin.Misc.PluginTemplate.dll",
+  "FileName": "NopStation.Plugin.Misc.Plugin.dll",
   "Description": "Add your plugin description"
 }
 ```
@@ -98,7 +109,7 @@ The plugin manifest is **required**. It defines metadata nopCommerce uses to dis
 | `FileName` | Yes | Main assembly name |
 | `DisplayOrder` | No | Sort order in lists |
 | `Description` | No | Plugin description |
-| `DependsOn` | No | Plugin dependencies |
+| `DependsOn` | No | If the plugin depends on other plugins, list them here |
 
 ### Main Plugin Class
 
@@ -117,6 +128,9 @@ public class MyAwesomePlugin : BasePlugin, IWidgetPlugin
     
     // Optional: custom install logic
     public override async Task InstallAsync() { }
+
+    // Optional: update logic
+    public override async Task UpdateAsync(string currentVersion, string targetVersion){ }
     
     // Optional: custom uninstall logic
     public override async Task UninstallAsync() { }
@@ -175,33 +189,9 @@ Settings.cs                 // Not specific enough
 Controller.cs               // Conflicts with base
 ```
 
-## View Organization
+## Views & ViewComponents
 
-### Admin Views
-
-Place in `Views/` folder, reference with full path:
-
-```csharp
-// In controller
-return View("~/Plugins/Widgets.MyAwesome/Views/Configure.cshtml", model);
-```
-
-### Component Views
-
-```csharp
-// In ViewComponent
-return View("~/Plugins/Widgets.MyAwesome/Views/Components/MyWidget.cshtml");
-```
-
-### Shared Layouts
-
-Use standard nopCommerce admin layouts:
-
-```html
-@{
-    Layout = "_ConfigurePlugin";  // For configuration pages
-}
-```
+For detailed documentation on view organization, ViewLocationExpander, and ViewComponents, see [Views & ViewComponents](/plugin-development/views).
 
 ## Output Directory
 

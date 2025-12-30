@@ -163,12 +163,22 @@ using Nop.Data;
 
 public class MyRecordService : IMyRecordService
 {
+    #region Fields
+
     private readonly IRepository<MyRecord> _repository;
+
+    #endregion
+
+    #region Ctor
 
     public MyRecordService(IRepository<MyRecord> repository)
     {
         _repository = repository;
     }
+
+    #endregion
+
+    #region Methods
 
     // Create
     public async Task InsertAsync(MyRecord record)
@@ -206,6 +216,8 @@ public class MyRecordService : IMyRecordService
     {
         await _repository.DeleteAsync(record);
     }
+
+    #endregion
 }
 ```
 

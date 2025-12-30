@@ -31,6 +31,59 @@ public class MyController
 }
 ```
 
+### Use Region Blocks
+
+Organize class members using `#region` blocks for better readability and maintainability:
+
+```csharp
+public class MyService : IMyService
+{
+    #region Fields
+
+    private readonly IRepository<MyEntity> _repository;
+    private readonly IStaticCacheManager _cacheManager;
+
+    #endregion
+
+    #region Ctor
+
+    public MyService(
+        IRepository<MyEntity> repository,
+        IStaticCacheManager cacheManager)
+    {
+        _repository = repository;
+        _cacheManager = cacheManager;
+    }
+
+    #endregion
+
+    #region Methods
+
+    public async Task<IList<MyDto>> GetAllAsync()
+    {
+        // Implementation
+    }
+
+    #endregion
+
+    #region Utilities
+
+    private MyDto MapToDto(MyEntity entity) => new()
+    {
+        Id = entity.Id
+    };
+
+    #endregion
+}
+```
+
+**Standard region order:**
+1. `#region Fields` - Private readonly fields
+2. `#region Ctor` - Constructor(s)
+3. `#region Properties` - Public properties (if any)
+4. `#region Methods` - Public methods
+5. `#region Utilities` - Private helper methods
+
 ## Performance
 
 ### Use Caching

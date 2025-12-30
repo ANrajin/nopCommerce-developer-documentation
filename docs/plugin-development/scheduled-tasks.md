@@ -24,8 +24,14 @@ namespace Nop.Plugin.Misc.MyPlugin.Tasks;
 
 public class MySyncTask : IScheduleTask
 {
+    #region Fields
+
     private readonly IMyService _myService;
     private readonly ILogger<MySyncTask> _logger;
+
+    #endregion
+
+    #region Ctor
 
     public MySyncTask(
         IMyService myService,
@@ -34,6 +40,10 @@ public class MySyncTask : IScheduleTask
         _myService = myService;
         _logger = logger;
     }
+
+    #endregion
+
+    #region Methods
 
     public async Task ExecuteAsync()
     {
@@ -50,6 +60,8 @@ public class MySyncTask : IScheduleTask
             throw;
         }
     }
+
+    #endregion
 }
 ```
 
@@ -127,8 +139,14 @@ Seconds = 86400
 ```csharp
 public class BatchProcessTask : IScheduleTask
 {
+    #region Fields
+
     private readonly IRepository<PendingItem> _repository;
     private readonly ILogger<BatchProcessTask> _logger;
+
+    #endregion
+
+    #region Ctor
 
     public BatchProcessTask(
         IRepository<PendingItem> repository,
@@ -137,6 +155,10 @@ public class BatchProcessTask : IScheduleTask
         _repository = repository;
         _logger = logger;
     }
+
+    #endregion
+
+    #region Methods
 
     public async Task ExecuteAsync()
     {
@@ -168,10 +190,16 @@ public class BatchProcessTask : IScheduleTask
             processed, failed);
     }
 
+    #endregion
+
+    #region Utilities
+
     private async Task ProcessItemAsync(PendingItem item)
     {
         // Process logic here
     }
+
+    #endregion
 }
 ```
 
@@ -180,9 +208,15 @@ public class BatchProcessTask : IScheduleTask
 ```csharp
 public class ExternalSyncTask : IScheduleTask
 {
+    #region Fields
+
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly ISettingService _settingService;
     private readonly IRepository<SyncRecord> _repository;
+
+    #endregion
+
+    #region Ctor
 
     public ExternalSyncTask(
         IHttpClientFactory httpClientFactory,
@@ -193,6 +227,10 @@ public class ExternalSyncTask : IScheduleTask
         _settingService = settingService;
         _repository = repository;
     }
+
+    #endregion
+
+    #region Methods
 
     public async Task ExecuteAsync()
     {
@@ -215,6 +253,10 @@ public class ExternalSyncTask : IScheduleTask
         }
     }
 
+    #endregion
+
+    #region Utilities
+
     private async Task SyncItemAsync(ExternalItem item)
     {
         var existing = await _repository.GetAllAsync(q => 
@@ -236,6 +278,8 @@ public class ExternalSyncTask : IScheduleTask
             await _repository.UpdateAsync(existing);
         }
     }
+
+    #endregion
 }
 ```
 

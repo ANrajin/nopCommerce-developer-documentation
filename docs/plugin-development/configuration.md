@@ -22,12 +22,29 @@ public class MyPluginSettings : ISettings
 ```csharp
 public class MyService
 {
+    #region Fields
+
     private readonly ISettingService _settingService;
+
+    #endregion
+
+    #region Ctor
+
+    public MyService(ISettingService settingService)
+    {
+        _settingService = settingService;
+    }
+
+    #endregion
+
+    #region Methods
 
     public async Task<MyPluginSettings> GetSettingsAsync()
     {
         return await _settingService.LoadSettingAsync<MyPluginSettings>();
     }
+
+    #endregion
 }
 ```
 

@@ -193,11 +193,11 @@ public class MyPlugin : BasePlugin
 | Base Class | Purpose |
 |------------|---------|
 | `BasePlugin` | Standard plugins |
-| `BasePaymentMethod` | Payment processing |
-| `BaseShippingRateComputationMethod` | Shipping calculation |
-| `BaseTaxProvider` | Tax calculation |
-| `BaseWidgetPlugin` | Widget rendering |
-| `BaseExternalAuthenticationMethod` | OAuth/External auth |
+| `IPaymentMethod` | Payment processing |
+| `IShippingRateComputationMethod` | Shipping calculation |
+| `ITaxProvider` | Tax calculation |
+| `IWidgetPlugin` | Widget rendering |
+| `IExternalAuthenticationMethod` | OAuth/External auth |
 
 ## Event System
 

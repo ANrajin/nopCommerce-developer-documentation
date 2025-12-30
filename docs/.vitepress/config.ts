@@ -97,6 +97,7 @@ export default defineConfig({
           items: [
             { text: 'Services & DI', link: '/plugin-development/services' },
             { text: 'Database Operations', link: '/plugin-development/database' },
+            { text: 'Views', link: '/plugin-development/views' },
             { text: 'Admin UI', link: '/plugin-development/admin-ui' },
             { text: 'Frontend Integration', link: '/plugin-development/frontend' },
           ]

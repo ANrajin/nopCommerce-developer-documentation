@@ -26,9 +26,15 @@ namespace Nop.Plugin.Widgets.MyPlugin.Controllers;
 [AutoValidateAntiforgeryToken]
 public class MyPluginController : BasePluginController
 {
+    #region Fields
+
     private readonly IMyService _myService;
     private readonly ISettingService _settingService;
     private readonly INotificationService _notificationService;
+
+    #endregion
+
+    #region Ctor
 
     public MyPluginController(
         IMyService myService,
@@ -39,6 +45,10 @@ public class MyPluginController : BasePluginController
         _settingService = settingService;
         _notificationService = notificationService;
     }
+
+    #endregion
+
+    #region Methods
 
     public async Task<IActionResult> Configure()
     {
@@ -72,6 +82,8 @@ public class MyPluginController : BasePluginController
         
         return await Configure();
     }
+
+    #endregion
 }
 ```
 

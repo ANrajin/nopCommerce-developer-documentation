@@ -15,7 +15,7 @@ A simple "Hello World" plugin that:
 
 1. Right-click the `Plugins` folder in Solution Explorer
 2. Select **Add > New Project**
-3. Choose **Class Library (.NET 8)**
+3. Choose **Class Library**
 4. Name it: `Nop.Plugin.Widgets.HelloWorld`
 
 ### Project Location
@@ -31,32 +31,33 @@ src/Plugins/
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <Copyright>Copyright © Your Company</Copyright>
-    <Company>Your Company</Company>
-    <Authors>Your Name</Authors>
-    <Description>A Hello World widget plugin for nopCommerce</Description>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\Presentation\Nop.Web.Framework\Nop.Web.Framework.csproj" />
-    <ProjectReference Include="..\..\Libraries\Nop.Services\Nop.Services.csproj" />
-    <ProjectReference Include="..\..\Libraries\Nop.Core\Nop.Core.csproj" />
-  </ItemGroup>
-
-  <!-- Copy to Nop.Web plugins folder on build -->
-  <Target Name="CopyPlugin" AfterTargets="Build">
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Copyright>SOME_COPYRIGHT</Copyright>
+        <Company>YOUR_COMPANY</Company>
+        <Authors>SOME_AUTHORS</Authors>
+        <PackageLicenseUrl>PACKAGE_LICENSE_URL</PackageLicenseUrl>
+        <PackageProjectUrl>PACKAGE_PROJECT_URL</PackageProjectUrl>
+        <RepositoryUrl>REPOSITORY_URL</RepositoryUrl>
+        <RepositoryType>Git</RepositoryType>
+        <OutputPath>$(SolutionDir)\Presentation\Nop.Web\Plugins\Nop.Plugin.Widgets.HelloWorld</OutputPath>
+        <OutDir>$(OutputPath)</OutDir>
+        <!--Set this parameter to true to get the dlls copied from the NuGet 
+        cache to the output of your project. You need to set this parameter to 
+        true if your plugin has a nuget package to ensure that   the dlls 
+        copied from the NuGet cache to the output of your project-->
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
     <ItemGroup>
-      <PluginFiles Include="$(OutputPath)\**\*.*" />
+        <ProjectReference Include="$(SolutionDir)\Presentation\Nop.Web.Framework\Nop.Web.Framework.csproj" />
+        <ClearPluginAssemblies Include="$(SolutionDir)\Build\ClearPluginAssemblies.proj" />
     </ItemGroup>
-    <Copy SourceFiles="@(PluginFiles)" 
-          DestinationFolder="..\..\Presentation\Nop.Web\Plugins\Widgets.HelloWorld\%(RecursiveDir)" />
-  </Target>
-
+    <!-- This target executes after "Build" target -->
+    <Target Name="NopTarget" AfterTargets="Build">
+        <!-- Delete unnecessary libraries from plugins path -->
+        <MSBuild Projects="@(ClearPluginAssemblies)" Properties="PluginPath=$(OutDir)" Targets="NopClear" />
+    </Target>
 </Project>
 ```
 
@@ -68,7 +69,7 @@ src/Plugins/
   "FriendlyName": "Hello World Widget",
   "SystemName": "Widgets.HelloWorld",
   "Version": "1.0.0",
-  "SupportedVersions": ["4.70"],
+  "SupportedVersions": ["4.90"],
   "Author": "Your Company",
   "DisplayOrder": 100,
   "FileName": "Nop.Plugin.Widgets.HelloWorld.dll",
@@ -93,12 +94,22 @@ namespace Nop.Plugin.Widgets.HelloWorld;
 
 public class HelloWorldPlugin : BasePlugin, IWidgetPlugin
 {
+    #region Fields
+
     private readonly IWebHelper _webHelper;
+
+    #endregion
+
+    #region Ctor
 
     public HelloWorldPlugin(IWebHelper webHelper)
     {
         _webHelper = webHelper;
     }
+
+    #endregion
+
+    #region Methods
 
     /// <summary>
     /// Gets widget zones where this plugin renders content
@@ -145,7 +156,13 @@ public class HelloWorldPlugin : BasePlugin, IWidgetPlugin
         await base.UninstallAsync();
     }
 
+    #endregion
+
+    #region Properties
+
     public bool HideInWidgetList => false;
+
+    #endregion
 }
 ```
 
@@ -160,10 +177,14 @@ namespace Nop.Plugin.Widgets.HelloWorld.Components;
 
 public class HelloWorldViewComponent : NopViewComponent
 {
+    #region Methods
+
     public IViewComponentResult Invoke(string widgetZone, object additionalData)
     {
         return View("~/Plugins/Widgets.HelloWorld/Views/HelloWorld.cshtml");
     }
+
+    #endregion
 }
 ```
 
@@ -198,12 +219,11 @@ using Nop.Web.Framework.Mvc.Filters;
 
 namespace Nop.Plugin.Widgets.HelloWorld.Controllers;
 
-[AuthorizeAdmin]
-[Area(AreaNames.ADMIN)]
 [AutoValidateAntiforgeryToken]
-public class HelloWorldController : BasePluginController
+public class HelloWorldController : BaseAdminController
 {
-    [HttpGet]
+    #region Methods
+
     public IActionResult Configure()
     {
         return View("~/Plugins/Widgets.HelloWorld/Views/Configure.cshtml");
@@ -215,6 +235,8 @@ public class HelloWorldController : BasePluginController
         // Save settings here
         return Configure();
     }
+
+    #endregion
 }
 ```
 
@@ -224,7 +246,6 @@ public class HelloWorldController : BasePluginController
 <!-- Views/Configure.cshtml -->
 @{
     Layout = "_ConfigurePlugin";
-    ViewData["Title"] = "Configure Hello World Widget";
 }
 
 <div class="card card-default">
@@ -258,7 +279,8 @@ dotnet run --project src/Presentation/Nop.Web
 1. Go to **Admin > Configuration > Local plugins**
 2. Find "Hello World Widget" in the list
 3. Click **Install**
-4. Restart the application when prompted
+4. Click **Restart application to apply changes**
+5. Go to **Admin > Configuration > Widgets** and enable the **Hello World Widget**
 
 ### Verify It Works
 

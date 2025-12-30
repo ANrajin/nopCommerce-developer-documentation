@@ -108,9 +108,15 @@ namespace Nop.Plugin.Widgets.MyPlugin.Services;
 
 public class MyService : IMyService
 {
+    #region Fields
+
     private readonly IRepository<MyEntity> _repository;
     private readonly IStaticCacheManager _cacheManager;
     private readonly ILogger<MyService> _logger;
+
+    #endregion
+
+    #region Ctor
 
     public MyService(
         IRepository<MyEntity> repository,
@@ -121,6 +127,10 @@ public class MyService : IMyService
         _cacheManager = cacheManager;
         _logger = logger;
     }
+
+    #endregion
+
+    #region Methods
 
     public async Task<IList<MyDto>> GetAllAsync()
     {
@@ -168,6 +178,10 @@ public class MyService : IMyService
         }
     }
 
+    #endregion
+
+    #region Utilities
+
     private MyDto MapToDto(MyEntity entity) => new()
     {
         Id = entity.Id,
@@ -179,6 +193,8 @@ public class MyService : IMyService
         Name = dto.Name,
         CreatedOnUtc = DateTime.UtcNow
     };
+
+    #endregion
 }
 ```
 
@@ -189,9 +205,15 @@ public class MyService : IMyService
 ```csharp
 public class MyPluginController : BasePluginController
 {
+    #region Fields
+
     private readonly IMyService _myService;
     private readonly ISettingService _settingService;
     private readonly ILocalizationService _localizationService;
+
+    #endregion
+
+    #region Ctor
 
     public MyPluginController(
         IMyService myService,
@@ -203,11 +225,17 @@ public class MyPluginController : BasePluginController
         _localizationService = localizationService;
     }
 
+    #endregion
+
+    #region Methods
+
     public async Task<IActionResult> Index()
     {
         var items = await _myService.GetAllAsync();
         return View(items);
     }
+
+    #endregion
 }
 ```
 
@@ -216,8 +244,14 @@ public class MyPluginController : BasePluginController
 ```csharp
 public class MyWidgetViewComponent : NopViewComponent
 {
+    #region Fields
+
     private readonly IMyService _myService;
     private readonly IStoreContext _storeContext;
+
+    #endregion
+
+    #region Ctor
 
     public MyWidgetViewComponent(
         IMyService myService,
@@ -227,6 +261,10 @@ public class MyWidgetViewComponent : NopViewComponent
         _storeContext = storeContext;
     }
 
+    #endregion
+
+    #region Methods
+
     public async Task<IViewComponentResult> InvokeAsync()
     {
         var store = await _storeContext.GetCurrentStoreAsync();
@@ -234,6 +272,8 @@ public class MyWidgetViewComponent : NopViewComponent
         
         return View(new WidgetModel { Items = items, StoreName = store.Name });
     }
+
+    #endregion
 }
 ```
 
@@ -270,10 +310,16 @@ public class MyWidgetViewComponent : NopViewComponent
 ```csharp
 public class OrderProcessor
 {
+    #region Fields
+
     private readonly IOrderService _orderService;
     private readonly ICustomerService _customerService;
     private readonly INotificationService _notificationService;
     private readonly ILogger<OrderProcessor> _logger;
+
+    #endregion
+
+    #region Ctor
 
     public OrderProcessor(
         IOrderService orderService,
@@ -286,6 +332,10 @@ public class OrderProcessor
         _notificationService = notificationService;
         _logger = logger;
     }
+
+    #endregion
+
+    #region Methods
 
     public async Task ProcessOrderAsync(int orderId)
     {
@@ -304,6 +354,8 @@ public class OrderProcessor
             throw;
         }
     }
+
+    #endregion
 }
 ```
 
